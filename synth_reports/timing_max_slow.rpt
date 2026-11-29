@@ -1,0 +1,71 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'dut' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : dut
+Version: Y-2026.03
+Date   : Wed Nov 25 05:06:01 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: slow   Library: NangateOpenCellLibrary_PDKv1_2_v2008_10_slow_nldm
+Wire Load Model Mode: top
+
+  Startpoint: kernel_storage_instance/kernel_weight_output_register_reg[60]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: convolution_array_instance/convolution_unit_bottom_left/convolution_partial_sum_register_reg[34]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  kernel_storage_instance/kernel_weight_output_register_reg[60]/CK (DFF_X2)
+                                                        0.0000 #   0.0000 r
+  kernel_storage_instance/kernel_weight_output_register_reg[60]/Q (DFF_X2)
+                                                        0.6647     0.6647 f
+  U11823/ZN (XNOR2_X2)                                  0.3010     0.9657 f
+  U23133/Z (BUF_X4)                                     0.2575     1.2232 f
+  U23295/ZN (OAI22_X2)                                  0.4142     1.6374 r
+  U24455/S (FA_X1)                                      0.8145     2.4519 f
+  U24451/ZN (NAND2_X1)                                  0.1677     2.6196 r
+  U24453/ZN (NAND2_X2)                                  0.0953     2.7148 f
+  U25522/S (FA_X1)                                      0.8067     3.5215 f
+  U13101/ZN (INV_X1)                                    0.1575     3.6790 r
+  U14508/ZN (NAND3_X2)                                  0.0897     3.7687 f
+  U9479/ZN (NAND2_X2)                                   0.1345     3.9032 r
+  U9478/ZN (XNOR2_X2)                                   0.2784     4.1816 r
+  U13099/ZN (NAND2_X2)                                  0.0747     4.2562 f
+  U6242/ZN (INV_X1)                                     0.1508     4.4070 r
+  U6377/ZN (AND2_X4)                                    0.1907     4.5977 r
+  U7579/ZN (NOR2_X4)                                    0.0450     4.6428 f
+  U7578/ZN (NOR2_X2)                                    0.1424     4.7852 r
+  U6297/ZN (NOR2_X1)                                    0.0820     4.8672 f
+  U7667/ZN (NAND3_X2)                                   0.1730     5.0402 r
+  U14153/ZN (NAND3_X2)                                  0.0961     5.1363 f
+  convolution_array_instance/convolution_unit_bottom_left/convolution_partial_sum_register_reg[34]/D (DFF_X2)
+                                                        0.0000     5.1363 f
+  data arrival time                                                5.1363
+
+  clock clk (rise edge)                                 5.5000     5.5000
+  clock network delay (ideal)                           0.0000     5.5000
+  clock uncertainty                                    -0.0500     5.4500
+  convolution_array_instance/convolution_unit_bottom_left/convolution_partial_sum_register_reg[34]/CK (DFF_X2)
+                                                        0.0000     5.4500 r
+  library setup time                                   -0.3136     5.1364
+  data required time                                               5.1364
+  --------------------------------------------------------------------------
+  data required time                                               5.1364
+  data arrival time                                               -5.1363
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0001
+
+
+1

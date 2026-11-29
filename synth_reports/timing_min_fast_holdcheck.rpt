@@ -1,0 +1,52 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'dut' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 1
+Design : dut
+Version: Y-2026.03
+Date   : Wed Nov 25 05:06:09 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: fast   Library: NangateOpenCellLibrary_PDKv1_2_v2008_10_fast_nldm
+Wire Load Model Mode: top
+
+  Startpoint: dram_read_capture_instance/read_pack_destination_register_reg[5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: image_row_buffer_instance/image_row_sram
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  dram_read_capture_instance/read_pack_destination_register_reg[5]/CK (DFF_X1)
+                                                        0.0000 #   0.0000 r
+  dram_read_capture_instance/read_pack_destination_register_reg[5]/Q (DFF_X1)
+                                                        0.0493     0.0493 r
+  image_row_buffer_instance/image_row_sram/addr0[5] (sram_64x32_1r1w)
+                                                        0.0000     0.0493 r
+  data arrival time                                                0.0493
+
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  clock uncertainty                                     0.0500     0.0500
+  image_row_buffer_instance/image_row_sram/clk0 (sram_64x32_1r1w)
+                                                        0.0000     0.0500 r
+  library hold time                                    -0.0160     0.0340
+  data required time                                               0.0340
+  --------------------------------------------------------------------------
+  data required time                                               0.0340
+  data arrival time                                               -0.0493
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0153
+
+
+1
